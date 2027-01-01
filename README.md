@@ -15,7 +15,7 @@ proven in the private development repository `main`.
   minimal `compose.os.yml` (read-only rootfs, `cap_drop: ALL`, `no-new-privileges`,
   IPv6 off, no published ports), `verify-os.sh` and `README.md`.
 - `.dockerignore` — build context exclusions (no `pm/`, no `.env*`, no state/secrets).
-- `docs/` — end-user documentation (extended as runtime pieces are promoted).
+- `docs/` — technical and end-user documentation. Start at [`docs/README.md`](docs/README.md).
 
 ## Architecture (summary)
 
