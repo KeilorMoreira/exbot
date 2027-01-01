@@ -22,7 +22,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,nodev,size=64m
-      - /run:rw,nosuid,nodev,size=64m
+      - /run:rw,exec,nosuid,nodev,size=64m
     security_opt:
       - no-new-privileges:true
     cap_drop:

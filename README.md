@@ -2,10 +2,10 @@
 
 Application repository for the **exbot** project. It holds **only the runtime pieces**
 required to install, run and operate the system — no development or project-management
-material (`pm`, research drafts, session history live in `DevStackCR/exbot_dev`).
+material (those live in the private development repository).
 
 **Status:** L0 OS base promoted (S1–S2). Pieces are promoted here only after they are
-proven in `exbot_dev` `main`.
+proven in the private development repository `main`.
 
 ## Promoted pieces
 
@@ -46,7 +46,7 @@ Deployment through Dokploy (or any other tool) is optional and never required by
 - `main` is **protected**: direct pushes are disabled. Every change goes through a pull
   request with at least 1 approval (reviewers: `keilor`, `jussmoreira`).
 - Promotion from development: create a short-lived branch in this repo (e.g.
-  `promote/YYYYMMDD`) from the proven pieces of `exbot_dev` `main`, open a PR to `main`,
+  `promote/YYYYMMDD`) from the proven pieces of the private development repository `main`, open a PR to `main`,
   get it approved, merge, delete the promotion branch.
 - No permanent development branch lives in this repository.
 - Release images use semantic versions (`exbot-os:<version>`, `exbot-motor:<version>`);
