@@ -9,12 +9,13 @@ fail() {
   exit 1
 }
 
-# 1) PID 1 must be the s6-overlay /init
-pid1_cmd="$(tr '\0' ' ' < /proc/1/cmdline 2>/dev/null || true)"
-case "$pid1_cmd" in
-  /init*) ;;
-  *) fail "PID 1 is not /init (got: ${pid1_cmd:-empty})" ;;
+# 1) PID 1 must be the s6-overlay supervision tree (/init execs s6-svscan)
+pid1_comm="$(cat /proc/1/comm 2>/dev/null || true)"
+case "$pid1_comm" in
+  s6-svscan|init) ;;
+  *) fail "PID 1 is not s6-svscan/init (got: ${pid1_comm:-empty})" ;;
 esac
+[ -d /run/s6/basedir ] || fail "s6 basedir /run/s6/basedir is missing"
 
 # 2) keepalive service must be up
 up="$(/command/s6-svstat -o up /run/service/keepalive 2>/dev/null || true)"
