@@ -1,0 +1,17 @@
+# Build context exclusions for the exbot image builds (root context).
+.git
+**/.git
+pm
+data_ingest
+**/.venv
+.venv
+.env
+**/.env
+**/.env.*
+**/__pycache__
+**/*.pyc
+backtesting/data
+backtesting/results
+backtesting/state
+backtesting/secrets
+backtesting/.pytest_cache

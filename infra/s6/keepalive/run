@@ -1,0 +1,3 @@
+#!/bin/sh
+# L0 keepalive: a long-running process under s6 supervision, running as hermes.
+exec /command/s6-setuidgid hermes sleep infinity
