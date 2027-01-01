@@ -1,7 +1,7 @@
 # infra — exbot OS base (L0)
 
 Headless Debian 13 + Python 3.14 + s6-overlay v3 base image for exbot (`os-base` stage).
-Part of **CRDV-154 · OS Base**; plan: `/opt/hermes-home/.hermes/plans/2027-01-01_2018-os-base-docker-plan.md`.
+Part of the exbot OS base (L0).
 
 ## Build / run (plain Docker, no Dokploy required)
 
@@ -28,10 +28,10 @@ Verification script: `sh infra/verify-os.sh exbot-lab-os:s1` (run by Keilor; `he
 ## Layout inside the container
 
 `/opt/exbot/app` (code, read-only in L1), `/opt/exbot/state`, `/opt/exbot/data`, `/opt/exbot/logs`,
-`/opt/exbot/secrets` (`0700`, instance-owned volume). No `pm/`, no `exbot_dev` paths, no Hermes.
+`/opt/exbot/secrets` (`0700`, instance-owned volume). No `pm/`, no development paths, no Hermes.
 
 ## Notes
 
-- Dokploy (our own deployment tool) can run this compose in project `DevTesting`; the files stay
-  valid with plain `docker compose`.
+- Any Docker host or deployment tool can run this compose; the files stay valid with plain
+  `docker compose` and do not depend on any deployment tool.
 - No secrets are copied into the image; `.dockerignore` excludes `.env*`, `state/`, `secrets/`, `pm/`.
